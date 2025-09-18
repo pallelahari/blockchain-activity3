@@ -1,57 +1,26 @@
-# Sample Hardhat 3 Beta Project (`node:test` and `viem`)
+<img width="836" height="629" alt="Screenshot from 2025-09-18 11-07-34" src="https://github.com/user-attachments/assets/b955fc35-6f79-4e46-b34a-b7b312415e7d" />
+<img width="836" height="629" alt="Screenshot from 2025-09-18 11-07-42" src="https://github.com/user-attachments/assets/d053f1f7-3a39-4d3c-b604-32344c1bef14" />
+<img width="836" height="629" alt="Screenshot from 2025-09-18 11-07-51" src="https://github.com/user-attachments/assets/50b2c1c8-2f1f-42c1-87be-1fcbb7e94363" />
+<img width="836" height="629" alt="Screenshot from 2025-09-18 11-09-28" src="https://github.com/user-attachments/assets/fc0426f4-0aa4-4e7e-bc7b-c45c82046fb5" />
+<img width="836" height="629" alt="Screenshot from 2025-09-18 11-09-33" src="https://github.com/user-attachments/assets/45b00ab8-28a1-44e3-9e77-f951106822ab" />
+<img width="836" height="629" alt="Screenshot from 2025-09-18 11-09-42" src="https://github.com/user-attachments/assets/8ee0e9c4-583c-4f08-8034-3b869f918067" />
+<img width="836" height="629" alt="Screenshot from 2025-09-18 11-09-51" src="https://github.com/user-attachments/assets/464d45f7-c8a6-4c35-a26c-bdb414996a63" />
+<img width="836" height="629" alt="Screenshot from 2025-09-18 11-09-58" src="https://github.com/user-attachments/assets/11b4a1f6-026b-4de4-ba51-881d8813828d" />
+<img width="836" height="629" alt="Screenshot from 2025-09-18 11-10-04" src="https://github.com/user-attachments/<img width="836" height="629" alt="Screenshot from 2025-09-18 11-10-20" src="https://github.com/user-attachments/assets/7b453ac8-a3c6-48c3-8598-6592535feffc" />
+assets/3f28f66b-131e-4470-af49-64445c8beae1" />
+<img width="836" height="629" alt="Screenshot from 2025-09-18 11-10-10" src="https://github.com/user-attachments/assets/911ca38a-0496-4434-974a-19635f1310ef" />
+<img width="399" height="598" alt="Screenshot from 2025-09-18 18-49-28" src="https://github.com/user-attachments/assets/1a1cb37e-9e12-4ce0-b787-a781ad8c02c9" />
 
-This project showcases a Hardhat 3 Beta project using the native Node.js test runner (`node:test`) and the `viem` library for Ethereum interactions.
+Why Our Airdrop is Gas-Aware
 
-To learn more about the Hardhat 3 Beta, please visit the [Getting Started guide](https://hardhat.org/docs/getting-started#getting-started-with-hardhat-3). To share your feedback, join our [Hardhat 3 Beta](https://hardhat.org/hardhat3-beta-telegram-group) Telegram group or [open an issue](https://github.com/NomicFoundation/hardhat/issues/new) in our GitHub issue tracker.
+Our airdrop contract is designed with gas efficiency in mind to minimize costs for both deployers and participants:
 
-## Project Overview
+Custom Errors – Instead of long require strings, we use custom errors. These save significant gas by avoiding expensive string storage in revert messages.
 
-This example project includes:
+Calldata Usage – Input arrays (recipients, amounts) are passed as calldata, preventing unnecessary memory copying and reducing gas usage.
 
-- A simple Hardhat configuration file.
-- Foundry-compatible Solidity unit tests.
-- TypeScript integration tests using [`node:test`](nodejs.org/api/test.html), the new Node.js native test runner, and [`viem`](https://viem.sh/).
-- Examples demonstrating how to connect to different types of networks, including locally simulating OP mainnet.
+Unchecked Loops – We use unchecked { ++i; } in for loops where overflow is impossible (e.g., bounded iterations). This avoids redundant overflow checks and cuts loop overhead.
 
-## Usage
+Single Transaction Amortization – The airdrop is executed in one batched transaction, amortizing fixed gas costs across all transfers. This is far cheaper than sending individual transfers.
 
-### Running Tests
-
-To run all the tests in the project, execute the following command:
-
-```shell
-npx hardhat test
-```
-
-You can also selectively run the Solidity or `node:test` tests:
-
-```shell
-npx hardhat test solidity
-npx hardhat test nodejs
-```
-
-### Make a deployment to Sepolia
-
-This project includes an example Ignition module to deploy the contract. You can deploy this module to a locally simulated chain or to Sepolia.
-
-To run the deployment to a local chain:
-
-```shell
-npx hardhat ignition deploy ignition/modules/Counter.ts
-```
-
-To run the deployment to Sepolia, you need an account with funds to send the transaction. The provided Hardhat configuration includes a Configuration Variable called `SEPOLIA_PRIVATE_KEY`, which you can use to set the private key of the account you want to use.
-
-You can set the `SEPOLIA_PRIVATE_KEY` variable using the `hardhat-keystore` plugin or by setting it as an environment variable.
-
-To set the `SEPOLIA_PRIVATE_KEY` config variable using `hardhat-keystore`:
-
-```shell
-npx hardhat keystore set SEPOLIA_PRIVATE_KEY
-```
-
-After setting the variable, you can run the deployment with the Sepolia network:
-
-```shell
-npx hardhat ignition deploy --network sepolia ignition/modules/Counter.ts
-```
+Together, these optimizations ensure our airdrop is gas-aware, scalable, and cost-efficient for large token distributions.
